@@ -19,9 +19,6 @@ final class StartDateEndDate extends \FrankfurterSDK\Client
             ],
         ],
         'responseType' => '\\FrankfurterSDK\\Responses\\StartDateEndDate\\Get',
-        'querySerialization' => [
-            'symbols' => 'csv',
-        ],
     ];
 
     /**
@@ -29,10 +26,10 @@ final class StartDateEndDate extends \FrankfurterSDK\Client
      *
      * Returns historical rates for every day within a time period. The end date defaults to today if not provided.
      */
-    public function get(\FrankfurterSDK\PathParams\StartDateEndDate $identifier, ?\FrankfurterSDK\GetParams\StartDateEndDate $params = null): \FrankfurterSDK\Responses\StartDateEndDate\Get
+    public function get(\FrankfurterSDK\PathParams\StartDateEndDate $identifier, ?\FrankfurterSDK\Params\Query\StartDateEndDate\Get $query = null): \FrankfurterSDK\Responses\StartDateEndDate\Get
     {
         /** @var \FrankfurterSDK\Responses\StartDateEndDate\Get $result */
-        $result = $this->executeArguments(self::operation(self::GET), path: $identifier, parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), path: $identifier, query: $query);
         return $result;
     }
 }

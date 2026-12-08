@@ -2,17 +2,19 @@
 
 declare(strict_types=1);
 
-namespace FrankfurterSDK\GetParams;
+namespace FrankfurterSDK\Params\Query\Latest;
 
-final class Latest extends \SDKGenerator\Runtime\DTO
+final class Get extends \SDKGenerator\Runtime\QueryParams
 {
     public const array OPERATION_FIELDS = [
-        'path' => [],
         'query' => [
             'base' => 'base',
             'symbols' => 'symbols',
         ],
-        'header' => [],
+    ];
+
+    protected const array SERIALIZATION = [
+        'symbols' => 'csv',
     ];
 
     protected const array VALIDATION = [
@@ -62,4 +64,18 @@ final class Latest extends \SDKGenerator\Runtime\DTO
     public ?\FrankfurterSDK\Enums\Base $base;
     /** @var list<string>|null */
     public ?array $symbols;
+
+    /**
+     * @param list<string>|null|\SDKGenerator\Runtime\Omitted $symbols
+     */
+    public function __construct(\FrankfurterSDK\Enums\Base|null|\SDKGenerator\Runtime\Omitted $base = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $symbols = \SDKGenerator\Runtime\Omitted::Value)
+    {
+        if ($base !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->base = $base;
+        }
+        if ($symbols !== \SDKGenerator\Runtime\Omitted::Value) {
+            $this->symbols = $symbols;
+        }
+        $this->validateLevel('request');
+    }
 }

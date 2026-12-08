@@ -19,9 +19,6 @@ final class Latest extends \FrankfurterSDK\Client
             ],
         ],
         'responseType' => '\\FrankfurterSDK\\DTOs\\RatesOnDate',
-        'querySerialization' => [
-            'symbols' => 'csv',
-        ],
     ];
 
     /**
@@ -29,10 +26,10 @@ final class Latest extends \FrankfurterSDK\Client
      *
      * Returns the last working day's rates
      */
-    public function get(?\FrankfurterSDK\GetParams\Latest $params = null): \FrankfurterSDK\DTOs\RatesOnDate
+    public function get(?\FrankfurterSDK\Params\Query\Latest\Get $query = null): \FrankfurterSDK\DTOs\RatesOnDate
     {
         /** @var \FrankfurterSDK\DTOs\RatesOnDate $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 }

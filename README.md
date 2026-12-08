@@ -36,15 +36,13 @@ composer require sdk-generator/frankfurter-sdk
 use FrankfurterSDK\Configuration;
 use FrankfurterSDK\Enums\Base;
 use FrankfurterSDK\FrankfurterAPISDK;
-use FrankfurterSDK\GetParams\Latest as LatestParams;
+use FrankfurterSDK\Params\Query\Latest\Get as LatestParams;
 use FrankfurterSDK\Latest;
 
 $configuration = new Configuration();
 FrankfurterAPISDK::configure($configuration);
 
-$params = new LatestParams();
-$params->base = Base::USD;
-$params->symbols = ['EUR', 'GBP'];
+$params = new LatestParams(base: Base::USD, symbols: ['EUR', 'GBP']);
 
 $latest = Latest::get($params);
 
@@ -85,7 +83,7 @@ try {
 
 - Rates are informational and come from public providers such as the European Central Bank; this is not financial advice.
 - The service has rate limits: cache what you can.
-- Version `0.1.0` is a first release: the API of the SDK follows the contract, and a regenerated contract can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 
 ## Documentation

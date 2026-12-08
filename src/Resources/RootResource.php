@@ -19,9 +19,6 @@ final class RootResource extends \FrankfurterSDK\Client
             ],
         ],
         'responseType' => '\\FrankfurterSDK\\DTOs\\RatesOnDate',
-        'querySerialization' => [
-            'symbols' => 'csv',
-        ],
     ];
 
     /**
@@ -29,10 +26,10 @@ final class RootResource extends \FrankfurterSDK\Client
      *
      * Returns historical rates for the working day closest to the specified date
      */
-    public function getByDate(string $date, ?\FrankfurterSDK\GetParams\RootResource\ByDate $params = null): \FrankfurterSDK\DTOs\RatesOnDate
+    public function getByDate(string $date, ?\FrankfurterSDK\Params\Query\RootResource\ByDate\Get $query = null): \FrankfurterSDK\DTOs\RatesOnDate
     {
         /** @var \FrankfurterSDK\DTOs\RatesOnDate $result */
-        $result = $this->executeArguments(self::operation(self::GET_BY_DATE), path: ['date' => $date], parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET_BY_DATE), path: ['date' => $date], query: $query);
         return $result;
     }
 }
