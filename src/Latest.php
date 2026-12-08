@@ -12,8 +12,8 @@ final class Latest extends \FrankfurterSDK\FrankfurterAPISDK
      *
      * Returns the last working day's rates
      */
-    public static function get(?\FrankfurterSDK\GetParams\Latest $params = null): \FrankfurterSDK\DTOs\RatesOnDate
+    public static function get(?\FrankfurterSDK\Params\Query\Latest\Get $query = null): \FrankfurterSDK\DTOs\RatesOnDate
     {
-        return self::client()->resource(\FrankfurterSDK\Resources\Latest::class)->get($params);
+        return self::client()->resource(\FrankfurterSDK\Resources\Latest::class)->get($query);
     }
 }

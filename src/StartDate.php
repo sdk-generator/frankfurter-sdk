@@ -12,8 +12,8 @@ final class StartDate extends \FrankfurterSDK\FrankfurterAPISDK
      *
      * Returns historical rates for every day within a time period starting from the provided date until today.
      */
-    public static function get(string $start_date, ?\FrankfurterSDK\GetParams\StartDate $params = null): \FrankfurterSDK\Responses\StartDate\Get
+    public static function get(string $start_date, ?\FrankfurterSDK\Params\Query\StartDate\Get $query = null): \FrankfurterSDK\Responses\StartDate\Get
     {
-        return self::client()->resource(\FrankfurterSDK\Resources\StartDate::class)->get($start_date, $params);
+        return self::client()->resource(\FrankfurterSDK\Resources\StartDate::class)->get($start_date, $query);
     }
 }

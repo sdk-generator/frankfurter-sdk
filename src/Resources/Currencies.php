@@ -20,7 +20,7 @@ final class Currencies extends \FrankfurterSDK\Client
     public function get(): \FrankfurterSDK\DTOs\Currencies
     {
         /** @var \FrankfurterSDK\DTOs\Currencies $result */
-        $result = $this->executeOperation(self::operation(self::GET));
+        $result = $this->executeInputs(self::operation(self::GET));
         return $result;
     }
 }
