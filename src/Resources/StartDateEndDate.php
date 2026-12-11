@@ -9,9 +9,6 @@ final class StartDateEndDate extends \FrankfurterSDK\Client
     private const array GET = [
         'method' => 'GET',
         'path' => '/{start_date}..{end_date}',
-        'errors' => [
-            404 => '\\FrankfurterSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\FrankfurterSDK\\Responses\\Errors\\Status404Response',
@@ -24,7 +21,7 @@ final class StartDateEndDate extends \FrankfurterSDK\Client
     /**
      * Get rates for a time period
      *
-     * Returns historical rates for every day within a time period. The end date defaults to today if not provided.
+     * Returns available historical rates in the requested date range. Dates without a published rate are omitted.
      */
     public function get(\FrankfurterSDK\PathParams\StartDateEndDate $identifier, ?\FrankfurterSDK\Params\Query\StartDateEndDate\Get $query = null): \FrankfurterSDK\Responses\StartDateEndDate\Get
     {

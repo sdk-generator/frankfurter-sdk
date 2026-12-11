@@ -5,7 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use FrankfurterSDK\Configuration;
-use FrankfurterSDK\Enums\Base;
+use FrankfurterSDK\Enums\BaseEnum;
 use FrankfurterSDK\FrankfurterAPISDK;
 use FrankfurterSDK\Params\Query\Latest\Get as LatestParams;
 use FrankfurterSDK\Latest;
@@ -13,7 +13,7 @@ use FrankfurterSDK\Latest;
 $configuration = new Configuration();
 FrankfurterAPISDK::configure($configuration);
 
-$params = new LatestParams(base: Base::USD, symbols: ['EUR', 'GBP']);
+$params = new LatestParams(base: BaseEnum::USD, symbols: ['EUR', 'GBP']);
 
 $latest = Latest::get($params);
 

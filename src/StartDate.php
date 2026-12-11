@@ -10,7 +10,7 @@ final class StartDate extends \FrankfurterSDK\FrankfurterAPISDK
     /**
      * Get rates for a time period
      *
-     * Returns historical rates for every day within a time period starting from the provided date until today.
+     * Returns available historical rates from the start date through today. Dates without a published rate are omitted.
      */
     public static function get(string $start_date, ?\FrankfurterSDK\Params\Query\StartDate\Get $query = null): \FrankfurterSDK\Responses\StartDate\Get
     {

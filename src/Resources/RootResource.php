@@ -9,9 +9,6 @@ final class RootResource extends \FrankfurterSDK\Client
     private const array GET_BY_DATE = [
         'method' => 'GET',
         'path' => '/{date}',
-        'errors' => [
-            404 => '\\FrankfurterSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\FrankfurterSDK\\Responses\\Errors\\Status404Response',

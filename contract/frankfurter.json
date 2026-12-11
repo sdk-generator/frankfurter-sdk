@@ -87,7 +87,7 @@
       "get": {
         "tags": ["historical-rates"],
         "summary": "Get rates for a time period",
-        "description": "Returns historical rates for every day within a time period starting from the provided date until today.",
+        "description": "Returns available historical rates from the start date through today. Dates without a published rate are omitted.",
         "parameters": [
           { "$ref": "#/components/parameters/start_date" },
           { "$ref": "#/components/parameters/base" },
@@ -103,7 +103,7 @@
       "get": {
         "tags": ["historical-rates"],
         "summary": "Get rates for a time period",
-        "description": "Returns historical rates for every day within a time period. The end date defaults to today if not provided.",
+        "description": "Returns available historical rates in the requested date range. Dates without a published rate are omitted.",
         "parameters": [
           { "$ref": "#/components/parameters/start_date" },
           { "$ref": "#/components/parameters/end_date" },
