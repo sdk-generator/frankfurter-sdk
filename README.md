@@ -17,13 +17,13 @@ Latest rates, rates on a date, rate series over a period and the list of currenc
 - Run against the live service: the calls in the quick start were made for real.
 - Currencies and rates typed: a base currency is an enum, a rate table a typed map.
 - **Generated from the contract, never edited by hand.** `src/` is produced from `contract/frankfurter.json` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** 5 operations and 7 typed request, answer and model classes. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
+- **Typed end to end.** 5 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
 - **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
 - **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
 
 ## Install
 
-PHP 8.4 or later.
+PHP 8.4 or later. The package uses sdk-runtime 3.x.
 
 ```bash
 composer require sdk-generator/frankfurter-sdk
@@ -34,7 +34,7 @@ composer require sdk-generator/frankfurter-sdk
 ```php
 <?php
 use FrankfurterSDK\Configuration;
-use FrankfurterSDK\Enums\Base;
+use FrankfurterSDK\Enums\BaseEnum;
 use FrankfurterSDK\FrankfurterAPISDK;
 use FrankfurterSDK\Params\Query\Latest\Get as LatestParams;
 use FrankfurterSDK\Latest;
@@ -42,7 +42,7 @@ use FrankfurterSDK\Latest;
 $configuration = new Configuration();
 FrankfurterAPISDK::configure($configuration);
 
-$params = new LatestParams(base: Base::USD, symbols: ['EUR', 'GBP']);
+$params = new LatestParams(base: BaseEnum::USD, symbols: ['EUR', 'GBP']);
 
 $latest = Latest::get($params);
 

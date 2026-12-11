@@ -9,9 +9,6 @@ final class StartDate extends \FrankfurterSDK\Client
     private const array GET = [
         'method' => 'GET',
         'path' => '/{start_date}..',
-        'errors' => [
-            404 => '\\FrankfurterSDK\\Responses\\Errors\\Status404Response',
-        ],
         'errorResponses' => [
             404 => [
                 'type' => '\\FrankfurterSDK\\Responses\\Errors\\Status404Response',

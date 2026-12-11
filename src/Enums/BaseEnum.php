@@ -4,7 +4,13 @@ declare(strict_types=1);
 
 namespace FrankfurterSDK\Enums;
 
-enum Base: string
+/**
+ * The base currency code following ISO4217
+ *
+ * Used by:
+ * - base
+ */
+enum BaseEnum: string
 {
     case AUD = 'AUD';
     case BGN = 'BGN';

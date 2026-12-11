@@ -27,7 +27,7 @@ final class RatesOnDate extends \SDKGenerator\Runtime\DTO
             $this->amount = $value;
         }
     }
-    public \FrankfurterSDK\Enums\Base $base;
+    public \FrankfurterSDK\Enums\BaseEnum $base;
     /**
      * Date in YYYY-MM-DD format, all dates stored in UTC.
      * Format: date
@@ -39,7 +39,7 @@ final class RatesOnDate extends \SDKGenerator\Runtime\DTO
     {
         match ($name) {
             'amount' => is_float($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'base' => is_string($value) ? $this->base = \FrankfurterSDK\Enums\Base::from($value) : parent::assignMember($name, $value),
+            'base' => is_string($value) ? $this->base = \FrankfurterSDK\Enums\BaseEnum::from($value) : parent::assignMember($name, $value),
             'date' => is_string($value) ? $this->date = $value : parent::assignMember($name, $value),
             default => parent::assignMember($name, $value),
         };

@@ -6,12 +6,7 @@ namespace FrankfurterSDK\Params\Query\StartDate;
 
 final class Get extends \SDKGenerator\Runtime\QueryParams
 {
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'base' => 'base',
-            'symbols' => 'symbols',
-        ],
-    ];
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     protected const array SERIALIZATION = [
         'symbols' => 'csv',
@@ -61,14 +56,14 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         ],
     ];
 
-    public ?\FrankfurterSDK\Enums\Base $base;
+    public ?\FrankfurterSDK\Enums\BaseEnum $base;
     /** @var list<string>|null */
     public ?array $symbols;
 
     /**
      * @param list<string>|null|\SDKGenerator\Runtime\Omitted $symbols
      */
-    public function __construct(\FrankfurterSDK\Enums\Base|null|\SDKGenerator\Runtime\Omitted $base = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $symbols = \SDKGenerator\Runtime\Omitted::Value)
+    public function __construct(\FrankfurterSDK\Enums\BaseEnum|null|\SDKGenerator\Runtime\Omitted $base = \SDKGenerator\Runtime\Omitted::Value, array|null|\SDKGenerator\Runtime\Omitted $symbols = \SDKGenerator\Runtime\Omitted::Value)
     {
         if ($base !== \SDKGenerator\Runtime\Omitted::Value) {
             $this->base = $base;
