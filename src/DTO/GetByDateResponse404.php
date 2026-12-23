@@ -1,0 +1,11 @@
+<?php
+declare(strict_types=1);
+
+namespace FrankfurterSDK\DTO;
+
+use \SDKRuntime\Models\DTO;
+
+final class GetByDateResponse404 extends DTO
+{
+    public string $message;
+}

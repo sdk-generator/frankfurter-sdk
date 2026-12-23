@@ -1,16 +1,9 @@
 <?php
-
 declare(strict_types=1);
 
 namespace FrankfurterSDK\Enums;
 
-/**
- * The base currency code following ISO4217
- *
- * Used by:
- * - base
- */
-enum BaseEnum: string
+enum Base: string
 {
     case AUD = 'AUD';
     case BGN = 'BGN';
@@ -40,7 +33,7 @@ enum BaseEnum: string
     case SEK = 'SEK';
     case SGD = 'SGD';
     case THB = 'THB';
-    case TRY_ = 'TRY';
+    case TRYModel = 'TRY';
     case USD = 'USD';
     case ZAR = 'ZAR';
 }
