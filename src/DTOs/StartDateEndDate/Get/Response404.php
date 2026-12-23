@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace FrankfurterSDK\DTO;
+namespace FrankfurterSDK\DTOs\StartDateEndDate\Get;
 
 use \SDKRuntime\Models\DTO;
 
-final class GetStartDateResponse404 extends DTO
+final class Response404 extends DTO
 {
     public string $message;
 }

@@ -5,7 +5,7 @@ namespace FrankfurterSDK\Api;
 
 use \UnexpectedValueException;
 use \FrankfurterSDK\FrankfurterSDK;
-use \FrankfurterSDK\DTO\{GetStartDateEndDateResponse200, GetStartDateEndDateResponse404};
+use \FrankfurterSDK\DTOs\StartDateEndDate\Get\{Response200, Response404};
 use \FrankfurterSDK\Path\EndDateStartDatePath;
 use \FrankfurterSDK\Query\BaseSymbolsQuery;
 use \SDKClient\Methods;
@@ -17,15 +17,15 @@ final class StartDateEndDateApi extends FrankfurterSDK
         EndDateStartDatePath $path,
         ?BaseSymbolsQuery $query = null,
         ?Connector $connector = null,
-    ): GetStartDateEndDateResponse200 {
-        /** @var GetStartDateEndDateResponse200 $result */
+    ): Response200 {
+        /** @var Response200 $result */
         $result = self::call(
             method: Methods::GET,
             uri: '/{start_date}..{end_date}',
             path: $path,
             query: $query,
             auth: [],
-            responses: [200 => GetStartDateEndDateResponse200::class, 404 => GetStartDateEndDateResponse404::class],
+            responses: [200 => Response200::class, 404 => Response404::class],
             connector: self::connection($connector),
         ) ?? throw new UnexpectedValueException('Missing response body.');
         return $result;

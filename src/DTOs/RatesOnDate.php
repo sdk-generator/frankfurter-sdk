@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-namespace FrankfurterSDK\DTO;
+namespace FrankfurterSDK\DTOs;
 
-use \FrankfurterSDK\Collections\RatesByDate;
+use \FrankfurterSDK\Collections\Rates;
 use \FrankfurterSDK\Enums\Base;
 use \SDKRuntime\Attributes\{Required, Schema};
 use \SDKRuntime\Models\DTO;
 
 #[Schema('{"properties":{"amount":{"exclusiveMinimum":0}}}')]
-final class GetStartDateEndDateResponse200 extends DTO
+final class RatesOnDate extends DTO
 {
     public float $amount;
 
@@ -17,11 +17,8 @@ final class GetStartDateEndDateResponse200 extends DTO
     public Base $base;
 
     #[Required]
-    public string $end_date;
+    public string $date;
 
     #[Required]
-    public RatesByDate $rates;
-
-    #[Required]
-    public string $start_date;
+    public Rates $rates;
 }

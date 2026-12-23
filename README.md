@@ -11,6 +11,10 @@ Latest rates, rates on a date, rate series over a period and the list of currenc
 
 > Unofficial. Not affiliated with, endorsed by or supported by the Frankfurter project. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Import [`RatesOnDate`](docs/OPERATIONS.md#dto-imports) from `FrankfurterSDK\DTOs`. The following sections describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - Free API without a key: install and call.
