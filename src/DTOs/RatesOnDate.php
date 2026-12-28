@@ -1,47 +1,23 @@
 <?php
-
 declare(strict_types=1);
 
 namespace FrankfurterSDK\DTOs;
 
-final class RatesOnDate extends \SDKGenerator\Runtime\DTO
+use \FrankfurterSDK\Collections\Rates;
+use \FrankfurterSDK\Enums\Base;
+use \SDKRuntime\Attributes\{Length, Required};
+use \SDKRuntime\Models\DTO;
+
+final class RatesOnDate extends DTO
 {
-    public const array REQUIRED_FIELDS = [
-        'base',
-        'date',
-        'rates',
-    ];
+    public float $amount;
 
-    protected const array VALIDATION = [
-        'amount' => [
-            'exclusiveMinimum' => 0,
-        ],
-    ];
+    #[Required]
+    public Base $base;
 
-    /**
-     * The amount to convert
-     */
-    public float $amount {
-        set {
-            $this->assigning('amount', $value);
-            $this->amount = $value;
-        }
-    }
-    public \FrankfurterSDK\Enums\BaseEnum $base;
-    /**
-     * Date in YYYY-MM-DD format, all dates stored in UTC.
-     * Format: date
-     */
+    #[Required]
     public string $date;
-    public \FrankfurterSDK\DTOs\Rates $rates;
 
-    protected function assignMember(string $name, mixed $value): void
-    {
-        match ($name) {
-            'amount' => is_float($value) ? $this->amount = $value : parent::assignMember($name, $value),
-            'base' => is_string($value) ? $this->base = \FrankfurterSDK\Enums\BaseEnum::from($value) : parent::assignMember($name, $value),
-            'date' => is_string($value) ? $this->date = $value : parent::assignMember($name, $value),
-            default => parent::assignMember($name, $value),
-        };
-    }
+    #[Required, Length(min: 1)]
+    public Rates $rates;
 }

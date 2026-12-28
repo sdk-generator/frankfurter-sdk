@@ -4,17 +4,13 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use FrankfurterSDK\Configuration;
-use FrankfurterSDK\Enums\BaseEnum;
-use FrankfurterSDK\FrankfurterAPISDK;
-use FrankfurterSDK\Params\Query\Latest\Get as LatestParams;
-use FrankfurterSDK\Latest;
+use \FrankfurterSDK\Api\LatestApi;
+use \FrankfurterSDK\Enums\Base;
+use \FrankfurterSDK\Query\Latest\Get as LatestQuery;
+use \SDKRuntime\Connector;
 
-$configuration = new Configuration();
-FrankfurterAPISDK::configure($configuration);
+$connector = new Connector(LatestApi::SERVERS[0]['url'], http_errors: true);
 
-$params = new LatestParams(base: BaseEnum::USD, symbols: ['EUR', 'GBP']);
-
-$latest = Latest::get($params);
-
-echo json_encode($latest), "\n";
+$query = new LatestQuery(['base' => Base::USD]);
+$rates = LatestApi::get($query, connector: $connector);
+echo $rates->date, ' ', $rates->rates['EUR'], "\n";
