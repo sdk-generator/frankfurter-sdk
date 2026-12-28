@@ -7,14 +7,14 @@ use \UnexpectedValueException;
 use \FrankfurterSDK\FrankfurterSDK;
 use \FrankfurterSDK\DTOs\RatesOnDate;
 use \FrankfurterSDK\DTOs\Latest\Get\Response404;
-use \FrankfurterSDK\Query\BaseSymbolsQuery;
+use \FrankfurterSDK\Query\Latest\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class LatestApi extends FrankfurterSDK
 {
     public static function get(
-        ?BaseSymbolsQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): RatesOnDate {
         /** @var RatesOnDate $result */

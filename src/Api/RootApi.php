@@ -7,7 +7,7 @@ use \UnexpectedValueException;
 use \FrankfurterSDK\FrankfurterSDK;
 use \FrankfurterSDK\DTOs\RatesOnDate;
 use \FrankfurterSDK\DTOs\ByDate\Get\Response404;
-use \FrankfurterSDK\Query\BaseSymbolsQuery;
+use \FrankfurterSDK\Query\ByDate\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -16,7 +16,7 @@ final class RootApi extends FrankfurterSDK
 {
     public static function getByDate(
         string $date,
-        ?BaseSymbolsQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): RatesOnDate {
         /** @var RatesOnDate $result */

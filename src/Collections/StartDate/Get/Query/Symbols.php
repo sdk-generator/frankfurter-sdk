@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace FrankfurterSDK\Collections;
+namespace FrankfurterSDK\Collections\StartDate\Get\Query;
 
 use \FrankfurterSDK\Enums\Base;
 use \TypedArray\TypedCollection;
 
-final class BaseSymbolsQuerySymbols extends TypedCollection
+final class Symbols extends TypedCollection
 {
     protected Base $type;
 }

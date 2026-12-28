@@ -6,16 +6,16 @@ namespace FrankfurterSDK\Api;
 use \UnexpectedValueException;
 use \FrankfurterSDK\FrankfurterSDK;
 use \FrankfurterSDK\DTOs\StartDateEndDate\Get\{Response200, Response404};
-use \FrankfurterSDK\Path\EndDateStartDatePath;
-use \FrankfurterSDK\Query\BaseSymbolsQuery;
+use \FrankfurterSDK\Path\StartDateEndDate;
+use \FrankfurterSDK\Query\StartDateEndDate\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 
 final class StartDateEndDateApi extends FrankfurterSDK
 {
     public static function get(
-        EndDateStartDatePath $path,
-        ?BaseSymbolsQuery $query = null,
+        StartDateEndDate $path,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): Response200 {
         /** @var Response200 $result */

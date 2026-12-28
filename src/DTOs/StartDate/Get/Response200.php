@@ -5,10 +5,9 @@ namespace FrankfurterSDK\DTOs\StartDate\Get;
 
 use \FrankfurterSDK\Collections\RatesByDate;
 use \FrankfurterSDK\Enums\Base;
-use \SDKRuntime\Attributes\{Required, Schema};
+use \SDKRuntime\Attributes\{Length, Required};
 use \SDKRuntime\Models\DTO;
 
-#[Schema('{"properties":{"amount":{"exclusiveMinimum":0}}}')]
 final class Response200 extends DTO
 {
     public float $amount;
@@ -19,7 +18,7 @@ final class Response200 extends DTO
     #[Required]
     public string $end_date;
 
-    #[Required]
+    #[Required, Length(min: 1)]
     public RatesByDate $rates;
 
     #[Required]

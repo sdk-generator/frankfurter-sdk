@@ -6,7 +6,7 @@ namespace FrankfurterSDK\Api;
 use \UnexpectedValueException;
 use \FrankfurterSDK\FrankfurterSDK;
 use \FrankfurterSDK\DTOs\StartDate\Get\{Response200, Response404};
-use \FrankfurterSDK\Query\BaseSymbolsQuery;
+use \FrankfurterSDK\Query\StartDate\Get;
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
 use \SDKRuntime\Request\UriParams;
@@ -15,7 +15,7 @@ final class StartDateApi extends FrankfurterSDK
 {
     public static function get(
         string $start_date,
-        ?BaseSymbolsQuery $query = null,
+        ?Get $query = null,
         ?Connector $connector = null,
     ): Response200 {
         /** @var Response200 $result */
