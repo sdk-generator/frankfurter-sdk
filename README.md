@@ -11,53 +11,51 @@ Latest rates, rates on a date, rate series over a period and the list of currenc
 
 > Unofficial. Not affiliated with, endorsed by or supported by the Frankfurter project. See [NOTICE.md](NOTICE.md).
 
-## Runtime 4 preview
-
-Import [`RatesOnDate`](docs/OPERATIONS.md#dto-imports) from `FrankfurterSDK\DTOs`. The following sections describe the published Runtime 3 package.
-
-## Why this SDK
-
-- Free API without a key: install and call.
-- Run against the live service: the calls in the quick start were made for real.
-- Currencies and rates typed: a base currency is an enum, a rate table a typed map.
-- **Generated from the contract, never edited by hand.** `src/` is produced from `contract/frankfurter.json` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** 5 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
-- **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
-- **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
-
 ## Install
 
-PHP 8.4 or later. The package uses sdk-runtime 3.x.
+Version `0.5.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/frankfurter-sdk
+composer require "sdk-generator/frankfurter-sdk:^0.5.0"
 ```
 
 ## Quick start
 
+Request the latest rates in US dollars. The base is an enum and the rates are keyed by currency code.
+
 ```php
 <?php
-use FrankfurterSDK\Configuration;
-use FrankfurterSDK\Enums\BaseEnum;
-use FrankfurterSDK\FrankfurterAPISDK;
-use FrankfurterSDK\Params\Query\Latest\Get as LatestParams;
-use FrankfurterSDK\Latest;
+require __DIR__ . '/vendor/autoload.php';
 
-$configuration = new Configuration();
-FrankfurterAPISDK::configure($configuration);
+use \FrankfurterSDK\Api\LatestApi;
+use \FrankfurterSDK\Enums\Base;
+use \FrankfurterSDK\Query\Latest\Get as LatestQuery;
+use \SDKRuntime\Connector;
 
-$params = new LatestParams(base: BaseEnum::USD, symbols: ['EUR', 'GBP']);
+$connector = new Connector(LatestApi::SERVERS[0]['url'], http_errors: true);
 
-$latest = Latest::get($params);
-
-echo json_encode($latest), "\n";
+$query = new LatestQuery(['base' => Base::USD]);
+$rates = LatestApi::get($query, connector: $connector);
+echo $rates->date, ' ', $rates->rates['EUR'], "\n";
 ```
 
-The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+Run [examples/quickstart.php](examples/quickstart.php) from a checkout after `composer install`. Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 5 calls and their signatures.
+
+## Upgrading from 0.4.0
+
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/frankfurter-sdk/blob/v0.4.0/README.md) covers the earlier release.
+
+- Import resources from `FrankfurterSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\FrankfurterSDK\FrankfurterSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+
+## Handling errors
+
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## What it covers
 
-5 operations. The biggest areas:
+5 operations. The table lists the largest areas.
 
 | Area | Operations |
 | --- | --- |
@@ -65,30 +63,11 @@ The same example is in [examples/quickstart.php](examples/quickstart.php). Every
 | `currencies` | 1 |
 | `latest` | 1 |
 
-## Handling errors
-
-```php
-use SDKGenerator\Runtime\ApiException;
-
-try {
-    // ... any call from the quick start
-} catch (ApiException $e) {
-    echo $e->response->status, "\n";   // the HTTP status
-    echo $e->response->body, "\n";     // the raw body, always kept
-    var_dump($e->error);                // the decoded error model, when the API documents one
-}
-```
-
-## Configuration
-
-`Configuration` is the only place to set anything: `baseUrl`, `securityCredentials`, `headers`, `timeout`, `connectTimeout`, `retryPolicy`, `redirectPolicy`, `middleware`, `httpClient` (any PSR-18 client), `serverVariables`. Use `Client::connect($configuration)` instead of the static facades when you need several independent connections.
-
 ## Good to know
 
 - Rates are informational and come from public providers such as the European Central Bank; this is not financial advice.
 - The service has rate limits: cache what you can.
-- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
-- The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
+- The quick start was checked with a simulated HTTP response. Run it against a test account or development endpoint before using real data.
 
 ## Documentation
 
